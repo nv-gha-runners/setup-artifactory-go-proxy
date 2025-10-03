@@ -9,10 +9,14 @@ inputs:
     description: Artifactory URL
     required: false
     default: https://edge.urm.nvidia.com/
-  audience:
+  oidc-audience:
     description: Value of the `aud` claim for the OIDC token
     required: false
     default: edge.urm.nvidia.com
+  oidc-provider-name:
+    description: Value of the Artifactory OIDC provider name
+    required: false
+    default: nvgithub
 outputs:
   goproxy:
     description: The URL to the Go module proxy (to be used by the GOPROXY environment variable).
@@ -26,8 +30,8 @@ runs:
       env:
         JF_URL: "${{ inputs.artifactory-url }}"
       with:
-        oidc-provider-name: nvgithub
-        oidc-audience: "${{ inputs.audience }}"
+        oidc-provider-name: ${{ inputs.oidc-provider-name }}
+        oidc-audience: "${{ inputs.oidc-audience }}"
     - name: Retrieve the Artifactory GOPROXY
       id: get-goproxy
       env:

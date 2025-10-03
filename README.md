@@ -6,11 +6,12 @@ It signs into Artifactory via OIDC and returns an authenticated URL that can be 
 
 ## Inputs
 
-| Input                  | Type   | Default                      | Description                                 |
-| ---------------------- | ------ | ---------------------------- | ------------------------------------------- |
-| artifactory-repository | string | edge-go-remote-virtual       | Artifactory repository                      |
-| artifactory-url        | string | https://edge.urm.nvidia.com/ | Artifactory URL                             |
-| audience               | string | edge.urm.nvidia.com          | Value of the `aud` claim for the OIDC token |
+| Input                    | Type     | Default                        | Description                                 |
+| ------------------------ | -------- | ------------------------------ | ------------------------------------------- |
+| `artifactory-repository` | `string` | `edge-go-remote-virtual`       | Artifactory repository                      |
+| `artifactory-url`        | `string` | `https://edge.urm.nvidia.com/` | Artifactory URL                             |
+| `oidc-audience`          | `string` | `edge.urm.nvidia.com`          | Value of the `aud` claim for the OIDC token |
+| `oidc-provider-name`     | `string` | `nvgithub`                     | Value of the Artifactory OIDC provider name |
 
 ## Example
 
