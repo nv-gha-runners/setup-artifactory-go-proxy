@@ -2,16 +2,22 @@
 
 This composite action is intended to be used on NVIDIA's self-hosted runners.
 
-It signs into Artifactory via OIDC and returns an authenticated URL that can be set as the `GOPROXY` environment variable before running a Golang build.
+It signs into Artifactory via OIDC and outputs an authenticated URL that can be set as the `GOPROXY` environment variable before running a Golang build.
 
 ## Inputs
 
 | Input                    | Type     | Default                        | Description                                 |
 | ------------------------ | -------- | ------------------------------ | ------------------------------------------- |
+| `artifactory-domain`     | `string` | `edge.urm.nvidia.com`          | Artifactory domain                          |
 | `artifactory-repository` | `string` | `edge-go-remote-virtual`       | Artifactory repository                      |
-| `artifactory-url`        | `string` | `https://edge.urm.nvidia.com/` | Artifactory URL                             |
 | `oidc-audience`          | `string` | `edge.urm.nvidia.com`          | Value of the `aud` claim for the OIDC token |
 | `oidc-provider-name`     | `string` | `nvgithub`                     | Value of the Artifactory OIDC provider name |
+
+## Outputs
+
+| Input         | Type     | Description                                           |
+| --------------| -------- | ----------------------------------------------------- |
+| `goproxy-url` | `string` | URL for Go proxy with basic auth credentials embedded |
 
 ## Example
 

@@ -1,14 +1,14 @@
 name: Setup Artifactory Go Proxy
 description: Composite GitHub Action that signs into Artifactory with OIDC and returns the URL of the Go Module Proxy
 inputs:
+  artifactory-domain:
+    description: Artifactory domain
+    required: false
+    default: edge.urm.nvidia.com
   artifactory-repository:
     description: Artifactory repository
     required: false
     default: edge-go-remote-virtual
-  artifactory-url:
-    description: Artifactory URL
-    required: false
-    default: https://edge.urm.nvidia.com/
   oidc-audience:
     description: Value of the `aud` claim for the OIDC token
     required: false
@@ -18,7 +18,7 @@ inputs:
     required: false
     default: nvgithub
 outputs:
-  goproxy:
+  goproxy-url:
     description: The URL to the Go module proxy (to be used by the GOPROXY environment variable).
     value: ${{ steps.get-goproxy.outputs.goproxy-url }}
 runs:
@@ -28,7 +28,7 @@ runs:
       id: jfrog
       uses: jfrog/setup-jfrog-cli@v4
       env:
-        JF_URL: "${{ inputs.artifactory-url }}"
+        JF_URL: "https://${{ inputs.artifactory-domain }}"
       with:
         oidc-provider-name: ${{ inputs.oidc-provider-name }}
         oidc-audience: "${{ inputs.oidc-audience }}"
@@ -37,11 +37,11 @@ runs:
       env:
         OIDC_USER: "${{ steps.jfrog.outputs.oidc-user }}"
         OIDC_TOKEN: "${{ steps.jfrog.outputs.oidc-token }}"
-        ARTIFACTORY_URL: "${{ inputs.artifactory-url }}"
+        ARTIFACTORY_DOMAIN: "${{ inputs.artifactory-domain }}"
         ARTIFACTORY_REPOSITORY: "${{ inputs.artifactory-repository }}"
       run: |
         # URL encode special characters to prevent errors w/ basic auth
         OIDC_USER_ENCODED=$(python3 -c 'import urllib.parse, os; print(urllib.parse.quote_plus(os.environ["OIDC_USER"]))')
-        export GOPROXY="https://${OIDC_USER_ENCODED}:${OIDC_TOKEN}@${ARTIFACTORY_URL}/artifactory/api/go/${ARTIFACTORY_REPOSITORY}"
+        export GOPROXY="https://${OIDC_USER_ENCODED}:${OIDC_TOKEN}@${ARTIFACTORY_DOMAIN}/artifactory/api/go/${ARTIFACTORY_REPOSITORY}"
         echo "goproxy-url=$GOPROXY" >> $GITHUB_OUTPUT
       shell: bash
